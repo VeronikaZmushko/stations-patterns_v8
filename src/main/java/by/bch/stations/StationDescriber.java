@@ -1,19 +1,22 @@
 package by.bch.stations;
 
-/** Выдаёт короткое описание станции. */
+import java.util.Map;
+
+/** Выдаёт краткое описание станции. */
 public class StationDescriber {
 
-    // ВАРИАНТ 2. Поведение зависит от типа через if. Нужно заменить на полиморфизм
-    // (подклассы станций и фабрика) или шаблон Strategy.
+    private final Map<StationType, String> descriptions = Map.of(
+            StationType.PASSENGER, "пассажирская станция, посадка и высадка",
+            StationType.FREIGHT, "грузовая станция, погрузка и выгрузка",
+            StationType.SORTING, "сортировочная станция, формирование составов",
+            StationType.TECHNICAL, "техническая станция, ремонт и осмотр составов"
+    );
+
     public String describe(Station station) {
-        if (station.getType() == StationType.PASSENGER) {
-            return station.getName() + ": пассажирская станция, посадка и высадка";
-        } else if (station.getType() == StationType.FREIGHT) {
-            return station.getName() + ": грузовая станция, погрузка и выгрузка";
-        } else if (station.getType() == StationType.SORTING) {
-            return station.getName() + ": сортировочная станция, формирование составов";
-        } else {
+        String description = descriptions.get(station.getType());
+        if (description == null) {
             throw new IllegalArgumentException("Неизвестный тип");
         }
+        return station.getName() + ": " + description;
     }
 }

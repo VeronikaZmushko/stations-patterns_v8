@@ -24,4 +24,11 @@ class StationDescriberTest {
         assertEquals("Гомель-Сортировочный: сортировочная станция, формирование составов",
                 new StationDescriber().describe(station));
     }
+
+    @Test
+    void describesTechnicalStation() {
+        Station station = new Station("Гомель-Техническая", StationType.TECHNICAL, 6);
+        String result = new StationDescriber().describe(station);
+        assertTrue(result.contains("техническая станция, ремонт и осмотр составов"));
+    }
 }
